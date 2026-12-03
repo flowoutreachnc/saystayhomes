@@ -3,7 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thistledown House</title>
+<title>Thistledown House | Group Stays in North Charlotte, NC</title>
+<meta name="description" content="Thistledown is a 4 bedroom, 2.5 bath home in north Charlotte with a game room and room for the whole group. Book direct for family trips, events and work stays.">
+<link rel="canonical" href="https://saystayhomes.com/">
+<meta name="theme-color" content="#17140f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Thistledown House">
+<meta property="og:title" content="Thistledown House | Group Stays in North Charlotte">
+<meta property="og:description" content="4 bedrooms, 2.5 baths, a game room and room for the whole group. Book direct.">
+<meta property="og:url" content="https://saystayhomes.com/">
+<meta property="og:image" content="https://saystayhomes.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Thistledown House | Group Stays in North Charlotte">
+<meta name="twitter:description" content="4 bedrooms, 2.5 baths, a game room and room for the whole group. Book direct.">
+<meta name="twitter:image" content="https://saystayhomes.com/img/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&display=swap">
@@ -85,7 +104,8 @@ h2{font-size:clamp(2.4rem,6vw,4.4rem);color:var(--bronze)}
 .nav .links{display:flex;gap:6px}
 .nav .links a{text-decoration:none;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;padding:.5rem .9rem;border-radius:8px}
 .nav .links a:hover{background:rgba(255,255,255,.18)}
-.logo{font-family:var(--display);font-size:1.9rem;letter-spacing:.02em;text-decoration:none}
+.logo{font-family:var(--display);font-size:1.9rem;letter-spacing:.02em;text-decoration:none;display:inline-flex;align-items:center;gap:.55rem}
+.logo img{width:38px;height:38px;border-radius:10px;box-shadow:0 0 0 1px rgba(255,241,204,.35),0 4px 18px rgba(0,0,0,.35)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;font:400 .95rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;
   text-decoration:none;border-radius:10px;padding:1rem 1.4rem;border:1px solid var(--bronze);cursor:pointer;transition:background .2s,color .2s}
 .btn.solid{background:var(--bronze);color:var(--bg)}
@@ -97,7 +117,7 @@ h2{font-size:clamp(2.4rem,6vw,4.4rem);color:var(--bronze)}
 .hero h1{font-size:clamp(3.2rem,13vw,10.5rem);letter-spacing:.01em}
 .hero p{font-size:clamp(1.05rem,2.2vw,1.35rem);margin:1.4rem 0 0}
 .hero .tag{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.9);color:#3b3226;border-radius:999px;padding:.35rem .9rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
-@media (max-width:640px){.nav .links{display:none}.logo{font-size:1.6rem}}
+@media (max-width:640px){.nav .links{display:none}.logo{font-size:1.6rem}.logo img{width:32px;height:32px}}
 
 /* intro */
 .intro{text-align:center;padding-block:clamp(4rem,9vw,7rem) 3rem}
@@ -178,6 +198,10 @@ footer{padding-block:5rem 2rem;color:var(--bronze)}
 .fnav a{text-decoration:none}
 .frow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-top:1px solid var(--line);padding-top:1.2rem;text-transform:uppercase;letter-spacing:.05em;font-size:.88rem}
 .frow span{user-select:all}
+.fmark{display:block;width:72px;height:72px;margin:0 auto 1.4rem;border-radius:18px;box-shadow:0 0 0 1px var(--line)}
+.fmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1rem;margin-top:1.6rem;font-size:.82rem;letter-spacing:.04em;opacity:.8}
+.fmeta a{text-decoration:none}
+.fmeta a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -188,7 +212,7 @@ footer{padding-block:5rem 2rem;color:var(--bronze)}
   <header class="hero" id="top">
     <nav class="nav" aria-label="Main">
       <div class="links"><a href="#house">The House</a><a href="#stays">Work Stays</a></div>
-      <a class="logo" href="#top">Thistledown</a>
+      <a class="logo" href="#top" aria-label="Thistledown, back to top"><img src="logo.svg" alt="" width="38" height="38">Thistledown</a>
       <a class="book" href="#book">Book Now</a>
     </nav>
     <div class="slides" aria-hidden="true"><div class="slide"></div><div class="slide"></div><div class="slide"></div><div class="slide"></div></div>
@@ -336,6 +360,7 @@ footer{padding-block:5rem 2rem;color:var(--bronze)}
 </div></section>
 
 <footer class="wrap"><div class="inner">
+  <img class="fmark" src="logo.svg" alt="Thistledown logo" width="72" height="72">
   <div class="flogo">Thistledown</div>
   <nav class="fnav" aria-label="Footer"><a href="#top">Home</a><a href="#house">The House</a><a href="#stays">Work Stays</a><a href="#book">Book</a></nav>
   <div class="frow">
@@ -343,10 +368,15 @@ footer{padding-block:5rem 2rem;color:var(--bronze)}
     <span>North Charlotte, NC</span>
     <span>TC Investments</span>
   </div>
+  <div class="fmeta">
+    <span>&copy; <span id="yr">2026</span> TC Investments. All rights reserved.</span>
+    <span>Book direct: <a href="mailto:tcinvestments2@gmail.com">tcinvestments2@gmail.com</a></span>
+  </div>
 </div></footer>
 
 <script>
 (function(){
+  var yr=document.getElementById("yr");if(yr)yr.textContent=new Date().getFullYear();
   var g=document.getElementById("g");
   function step(dir){var w=g.firstElementChild.getBoundingClientRect().width+16;g.scrollBy({left:dir*w,behavior:"smooth"});}
   document.getElementById("prev").onclick=function(){step(-1)};
