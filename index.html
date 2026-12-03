@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thistledown House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Layout: framed full-bleed hero, then calm centered sections that alternate white and cream bands, rounded photo frames, one bronze accent. */
+:root{
+  --bg:#ffffff;
+  --cream:#fbf6ea;
+  --ink:#3b3226;
+  --bronze:#9c7a4c;
+  --bronze-soft:#c9b28c;
+  --line:#e6dcc8;
+  --tile-a:#e9dfcc;
+  --tile-b:#ddd0b6;
+  --on-photo:#ffffff;
+  --preview:#2f2a22;
+  --preview-ink:#f5efe2;
+  --display:"Italiana","Didot","Bodoni 72",Georgia,serif;
+  --body:"Jost","Futura","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --gutter-l:max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r:max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17140f;--cream:#211c15;--ink:#eee5d4;--bronze:#d2b07c;--bronze-soft:#8f7651;--line:#3a3227;
+  --tile-a:#2e271e;--tile-b:#3a3125;--preview:#e9dfcc;--preview-ink:#231d15;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17140f;--cream:#211c15;--ink:#eee5d4;--bronze:#d2b07c;--bronze-soft:#8f7651;--line:#3a3227;
+  --tile-a:#2e271e;--tile-b:#3a3125;--preview:#e9dfcc;--preview-ink:#231d15;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px;border-radius:6px}
+.wrap{padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.inner{max-width:1180px;margin:0 auto}
+h1,h2{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.4rem,6vw,4.4rem);color:var(--bronze)}
+.lead{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--bronze);max-width:40ch;margin:1.2rem auto 0;text-wrap:balance}
+.label{font:400 .82rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase}
+
+/* preview strip, for Guy only */
+.preview{background:var(--preview);color:var(--preview-ink);font-size:.9rem;text-align:center;padding-block:.55rem}
+
+/* photo stand-ins */
+.ph{position:relative;border-radius:14px;overflow:hidden;
+  background:repeating-linear-gradient(135deg,var(--tile-a) 0 18px,var(--tile-b) 18px 36px);
+  display:flex;align-items:flex-end;justify-content:flex-start;color:var(--ink)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph span{position:relative;margin:12px;background:var(--bg);border-radius:999px;padding:.3rem .8rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+
+/* hero */
+.hero-frame{padding-block:16px}
+.hero{position:relative;border-radius:18px;overflow:hidden;min-height:min(86vh,760px);display:grid;
+  background:#3b3226}
+/* hero photos fade one into the next; phones get tall photos made for a phone screen */
+.slides{position:absolute;inset:0;z-index:0}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:heroFade 18s infinite}
+.slide:nth-child(1){opacity:1;background-image:url(img/hero3.jpg);animation-delay:0s}
+.slide:nth-child(2){background-image:url(img/hero2.jpg);animation-delay:6s}
+.slide:nth-child(3){background-image:url(img/hero4.jpg);animation-delay:12s}
+.slide:nth-child(4){display:none}
+@keyframes heroFade{0%{opacity:0;transform:scale(1.04)}7%{opacity:1}33%{opacity:1}41%{opacity:0;transform:scale(1)}100%{opacity:0}}
+.slides::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,18,10,.42) 0,rgba(25,18,10,.08) 22%,rgba(25,18,10,.08) 62%,rgba(25,18,10,.45) 100%)}
+.hero .nav,.hero-text{position:relative;z-index:1}
+.hero .nav{position:absolute}
+.hero-text h1,.hero-text p{text-shadow:0 2px 18px rgba(0,0,0,.45)}
+@media (max-width:640px){
+  .slide:nth-child(1){background-image:url(img/m-den.jpg)}
+  .slide:nth-child(2){background-image:url(img/m-game.jpg)}
+  .slide:nth-child(3){background-image:url(img/m-dining.jpg)}
+  .slide{animation:heroFade4 24s infinite}
+  .slide:nth-child(4){display:block;background-image:url(img/m-main.jpg);background-position:center 40%;animation-delay:18s}
+}
+@keyframes heroFade4{0%{opacity:0;transform:scale(1.04)}5%{opacity:1}25%{opacity:1}31%{opacity:0;transform:scale(1)}100%{opacity:0}}
+.nav{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:18px clamp(16px,3vw,36px);border-bottom:1px solid rgba(255,255,255,.35);color:var(--on-photo);z-index:2}
+.nav .links{display:flex;gap:6px}
+.nav .links a{text-decoration:none;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;padding:.5rem .9rem;border-radius:8px}
+.nav .links a:hover{background:rgba(255,255,255,.18)}
+.logo{font-family:var(--display);font-size:1.9rem;letter-spacing:.02em;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;font:400 .95rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;border-radius:10px;padding:1rem 1.4rem;border:1px solid var(--bronze);cursor:pointer;transition:background .2s,color .2s}
+.btn.solid{background:var(--bronze);color:var(--bg)}
+.btn.solid:hover{background:transparent;color:var(--bronze)}
+.btn.ghost{background:transparent;color:var(--bronze)}
+.btn.ghost:hover{background:var(--bronze);color:var(--bg)}
+.nav .book{color:#fff3c8;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;font-size:.95rem}
+.hero-text{align-self:center;text-align:center;color:var(--on-photo);padding:110px 16px 80px}
+.hero h1{font-size:clamp(3.2rem,13vw,10.5rem);letter-spacing:.01em}
+.hero p{font-size:clamp(1.05rem,2.2vw,1.35rem);margin:1.4rem 0 0}
+.hero .tag{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.9);color:#3b3226;border-radius:999px;padding:.35rem .9rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:640px){.nav .links{display:none}.logo{font-size:1.6rem}}
+
+/* intro */
+.intro{text-align:center;padding-block:clamp(4rem,9vw,7rem) 3rem}
+.strip{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.4vw,20px);padding-block:1rem 5rem}
+.strip .ph{flex:0 0 auto}
+.strip .s1{width:11%;aspect-ratio:9/22}
+.strip .s2{width:16%;aspect-ratio:9/16}
+.strip .s3{width:42%;aspect-ratio:5/6}
+@media (max-width:640px){.strip{flex-wrap:wrap;gap:10px;padding-block:.5rem 3.5rem}.strip .s1{display:none}
+  .strip .s3{order:-1;width:100%;aspect-ratio:4/5}.strip .s2{width:calc(50% - 5px);aspect-ratio:3/4}}
+
+/* the house */
+.house{position:relative;border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1fr minmax(0,460px);gap:20px;padding:clamp(16px,3vw,32px);min-height:560px;
+  background:linear-gradient(0deg,rgba(40,30,18,.35),rgba(40,30,18,0) 50%),url(img/game.jpg) center 60%/cover no-repeat}
+.house h2{color:var(--on-photo);align-self:end}
+.facts{background:var(--cream);border-radius:14px;display:flex;flex-direction:column}
+.facts ul{list-style:none;margin:0;padding:0}
+.facts li{padding:1.1rem 1.3rem;border-bottom:1px solid var(--line);color:var(--bronze);text-transform:uppercase;letter-spacing:.06em;font-size:.98rem}
+.facts .row{margin-top:auto;display:flex;gap:10px;justify-content:flex-end;padding:1.3rem;flex-wrap:wrap}
+@media (max-width:820px){.house{grid-template-columns:1fr;min-height:0}.house h2{order:-1;padding-top:180px}}
+
+/* nearby */
+.band{background:var(--cream);border-radius:18px;padding:clamp(2.5rem,6vw,5rem) clamp(16px,4vw,56px)}
+.nearby-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:center}
+.nearby-head .lead{margin:1rem 0 0}
+.mapcard{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1.2rem}
+.mapcard svg{width:100%;height:auto;display:block}
+.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:3rem}
+.place{display:flex;flex-direction:column;gap:.7rem}
+.place .ph{aspect-ratio:4/3}
+.place h3{font:400 1.05rem/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;margin:0;color:var(--bronze)}
+.place p{margin:0;font-size:.95rem}
+.place .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem}
+.place a{color:var(--bronze);text-underline-offset:4px}
+.note{font-size:.85rem;opacity:.75;margin-top:1.5rem}
+@media (max-width:820px){.nearby-head{grid-template-columns:1fr}}
+
+/* gallery */
+.section{padding-block:clamp(4rem,8vw,6.5rem)}
+.center{text-align:center}
+.gallery{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,420px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2.5rem 0 1rem;scrollbar-width:thin}
+.gallery .ph{aspect-ratio:4/5;scroll-snap-align:center}
+.gnav{display:flex;justify-content:center;gap:10px}
+.gnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--bronze);background:transparent;color:var(--bronze);font-size:1.2rem;cursor:pointer}
+
+/* work stays */
+.stays{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,4rem);align-items:start}
+.stays h2{text-align:left}
+.stays .lead{margin-left:0;text-align:left}
+.who{list-style:none;padding:0;margin:2rem 0 0;display:grid;gap:0}
+.who li{padding:1rem 0;border-top:1px solid var(--line);display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1rem}
+.who b{font-weight:400;text-transform:uppercase;letter-spacing:.06em;color:var(--bronze);font-size:.92rem}
+form{background:var(--cream);border-radius:16px;padding:clamp(1.2rem,3vw,2rem);display:grid;gap:14px}
+form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--bronze)}
+input,select,textarea{font:300 1rem/1.4 var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;width:100%;min-width:0}
+textarea{min-height:96px;resize:vertical}
+form .btn{width:100%;margin-top:4px}
+.sent{border:1px dashed var(--bronze);border-radius:10px;padding:.9rem 1rem;font-size:.95rem}
+@media (max-width:820px){.stays{grid-template-columns:1fr}}
+@media (max-width:460px){form .two{grid-template-columns:1fr}.who li{grid-template-columns:1fr;gap:.2rem}}
+
+/* closing */
+.closing{border-radius:18px;overflow:hidden;position:relative;min-height:420px;display:grid;place-items:center;text-align:center;color:var(--on-photo);padding:4rem 16px;
+  background:linear-gradient(180deg,rgba(40,30,18,.35),rgba(40,30,18,.5)),url(img/den.jpg) center/cover no-repeat}
+.closing h2{color:var(--on-photo)}
+.closing p{margin:1rem auto 2rem;max-width:36ch}
+.closing .btn{background:var(--on-photo);color:#3b3226;border-color:var(--on-photo)}
+.closing .btn:hover{background:transparent;color:var(--on-photo)}
+
+/* booking */
+.book-card{max-width:640px;margin:2.5rem auto 0;background:var(--cream);border-radius:16px;padding:clamp(1.2rem,3vw,2rem);display:grid;gap:14px;text-align:left}
+
+/* footer */
+footer{padding-block:5rem 2rem;color:var(--bronze)}
+.flogo{font-family:var(--display);font-size:clamp(3rem,9vw,5.5rem);text-align:center;line-height:1}
+.fnav{display:flex;justify-content:center;flex-wrap:wrap;gap:1.2rem 2.4rem;margin:2rem 0 3.5rem;text-transform:uppercase;letter-spacing:.06em}
+.fnav a{text-decoration:none}
+.frow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-top:1px solid var(--line);padding-top:1.2rem;text-transform:uppercase;letter-spacing:.05em;font-size:.88rem}
+.frow span{user-select:all}
+</style>
+</head>
+<body>
+
+
+
+<div class="wrap hero-frame"><div class="inner">
+  <header class="hero" id="top">
+    <nav class="nav" aria-label="Main">
+      <div class="links"><a href="#house">The House</a><a href="#stays">Work Stays</a></div>
+      <a class="logo" href="#top">Thistledown</a>
+      <a class="book" href="#book">Book Now</a>
+    </nav>
+    <div class="slides" aria-hidden="true"><div class="slide"></div><div class="slide"></div><div class="slide"></div><div class="slide"></div></div>
+    <div class="hero-text">
+      <h1>Thistledown</h1>
+      <p>A big, easy home for groups in north Charlotte</p>
+    </div>
+  </header>
+</div></div>
+
+<section class="wrap intro"><div class="inner">
+  <h2>Room for everyone,<br>close to it all</h2>
+  <p class="lead">Four bedrooms, a game room and space to spread out. Bring the family, the team or the whole crew, and make it home for a weekend or a few months.</p>
+</div></section>
+
+<div class="wrap"><div class="inner strip" aria-hidden="true">
+  <div class="ph s1"><img src="img/games.jpg" alt=""></div><div class="ph s2"><img src="img/strip-main.jpg" alt=""></div>
+  <div class="ph s3"><img src="img/strip-den.jpg" alt=""></div>
+  <div class="ph s2"><img src="img/strip-dining.jpg" alt=""></div><div class="ph s1"><img src="img/bath.jpg" alt=""></div>
+</div></div>
+
+<section class="wrap" id="house"><div class="inner">
+  <div class="house">
+    <h2>The House</h2>
+    <div class="facts">
+      <ul>
+        <li>4 bedrooms</li>
+        <li>2.5 bathrooms</li>
+        <li>Game room</li>
+        <li>Living rooms to spread out</li>
+        <li>Big and small dining rooms</li>
+      </ul>
+      <div class="row">
+        <a class="btn ghost" href="#gallery">See photos</a>
+        <a class="btn solid" href="#book">Book Now</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="wrap section" id="nearby"><div class="inner band">
+  <div class="nearby-head">
+    <div>
+      <h2>Your home base<br>in Charlotte</h2>
+      <p class="lead">A quiet street in north Charlotte, with shopping, racing, trails and Uptown a short drive away.</p>
+    </div>
+    <div class="mapcard" aria-label="Rough map of the house and nearby spots">
+      <svg viewBox="0 0 360 240" role="img" aria-labelledby="mapt">
+        <title id="mapt">Rough map: the house in north Charlotte, Uptown to the southwest, Concord Mills and the Speedway to the east</title>
+        <path d="M30 200 C60 120 120 60 200 40 S330 60 340 140 S260 230 160 225 S20 240 30 200Z" fill="var(--cream)" stroke="var(--line)" stroke-width="2"/>
+        <path d="M70 210 L150 110 L250 70" fill="none" stroke="var(--bronze-soft)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+        <circle cx="150" cy="110" r="22" fill="var(--bronze)" opacity=".18"/>
+        <circle cx="150" cy="110" r="7" fill="var(--bronze)"/>
+        <text x="150" y="88" text-anchor="middle" font-family="Jost, sans-serif" font-size="12" letter-spacing="1.5" fill="var(--bronze)">THISTLEDOWN</text>
+        <circle cx="70" cy="200" r="4" fill="var(--ink)"/><text x="80" y="204" font-family="Jost, sans-serif" font-size="11" fill="var(--ink)">Uptown</text>
+        <circle cx="250" cy="70" r="4" fill="var(--ink)"/><text x="230" y="56" font-family="Jost, sans-serif" font-size="11" fill="var(--ink)">Concord Mills</text>
+        <circle cx="285" cy="120" r="4" fill="var(--ink)"/><text x="232" y="140" font-family="Jost, sans-serif" font-size="11" fill="var(--ink)">Speedway</text>
+        <circle cx="135" cy="150" r="4" fill="var(--ink)"/><text x="45" y="155" font-family="Jost, sans-serif" font-size="11" fill="var(--ink)">UNC Charlotte</text>
+      </svg>
+    </div>
+  </div>
+  <div class="places">
+    <article class="place"><h3>Mallard Creek Greenway</h3><p>Walk, run or bike on a paved trail.</p>
+      <div class="meta"><span>About 10 min</span><a href="https://www.google.com/maps/search/?api=1&query=Mallard+Creek+Greenway+Charlotte+NC" target="_blank" rel="noopener">Take me there</a></div></article>
+    <article class="place"><h3>Concord Mills</h3><p>Big outlet mall with food and fun.</p>
+      <div class="meta"><span>About 15 min</span><a href="https://www.google.com/maps/search/?api=1&query=Concord+Mills+NC" target="_blank" rel="noopener">Take me there</a></div></article>
+    <article class="place"><h3>Charlotte Motor Speedway</h3><p>Race weekends and track tours.</p>
+      <div class="meta"><span>About 15 min</span><a href="https://www.google.com/maps/search/?api=1&query=Charlotte+Motor+Speedway" target="_blank" rel="noopener">Take me there</a></div></article>
+    <article class="place"><h3>Uptown Charlotte</h3><p>Food, games, nightlife and the NASCAR Hall of Fame.</p>
+      <div class="meta"><span>About 20 min</span><a href="https://www.google.com/maps/search/?api=1&query=NASCAR+Hall+of+Fame" target="_blank" rel="noopener">Take me there</a></div></article>
+  </div>
+  <p class="note">Drive times are rough and change with traffic.</p>
+</div></section>
+
+<section class="wrap section" id="gallery" style="padding-top:0"><div class="inner center">
+  <h2>The space in detail</h2>
+  <p class="lead">Every room, ready for you</p>
+  <div class="gallery" id="g" tabindex="0" aria-label="Photo gallery">
+    <div class="ph"><img src="img/living.jpg" alt="Living room" loading="lazy"><span>Living room</span></div>
+    <div class="ph"><img src="img/game.jpg" alt="Game room" loading="lazy"><span>Game room</span></div>
+    <div class="ph"><img src="img/dining.jpg" alt="Big dining room" loading="lazy"><span>Big dining room</span></div>
+    <div class="ph"><img src="img/smalldining.jpg" alt="Small dining room" loading="lazy"><span>Small dining room</span></div>
+    <div class="ph"><img src="img/kitchen.jpg" alt="Kitchen" loading="lazy"><span>Kitchen</span></div>
+    <div class="ph"><img src="img/bar.jpg" alt="Breakfast bar" loading="lazy"><span>Breakfast bar</span></div>
+    <div class="ph"><img src="img/den.jpg" alt="Den with fireplace" loading="lazy"><span>Den with fireplace</span></div>
+    <div class="ph"><img src="img/main.jpg" alt="Main bedroom" loading="lazy"><span>Main bedroom</span></div>
+    <div class="ph"><img src="img/bed2.jpg" alt="Bedroom" loading="lazy"><span>Bedroom</span></div>
+    <div class="ph"><img src="img/bed3.jpg" alt="Bedroom" loading="lazy"><span>Bedroom</span></div>
+    <div class="ph"><img src="img/bath.jpg" alt="Bathroom" loading="lazy"><span>Bathroom</span></div>
+  </div>
+  <div class="gnav"><button type="button" id="prev" aria-label="Previous photo">&#8592;</button><button type="button" id="next" aria-label="Next photo">&#8594;</button></div>
+</div></section>
+
+<section class="wrap section" id="stays" style="padding-top:0"><div class="inner band">
+  <div class="stays">
+    <div>
+      <p class="label" style="color:var(--bronze)">Monthly and work stays</p>
+      <h2 style="margin-top:.8rem">Stay a week<br>or a few months</h2>
+      <p class="lead">One furnished house for your whole team or family. Simple monthly pricing, one invoice, and a local host who answers fast.</p>
+      <ul class="who">
+        <li><b>Work crews</b><span>Room for the whole team under one roof, close to I-85 and I-485.</span></li>
+        <li><b>Nurses and travel workers</b><span>Quiet bedrooms and a calm home between shifts.</span></li>
+        <li><b>Families in between homes</b><span>Space for everyone during a move, a repair or an insurance stay.</span></li>
+        <li><b>Film and event teams</b><span>A home base for race weeks, shoots and big events.</span></li>
+      </ul>
+    </div>
+    <form id="inq" novalidate>
+      <div class="two">
+        <label for="i-name">Your name<input id="i-name" autocomplete="name" required></label>
+        <label for="i-co">Company<input id="i-co" autocomplete="organization"></label>
+      </div>
+      <div class="two">
+        <label for="i-email">Email<input id="i-email" type="email" autocomplete="email" required></label>
+        <label for="i-phone">Phone<input id="i-phone" type="tel" autocomplete="tel"></label>
+      </div>
+      <div class="two">
+        <label for="i-start">Move-in date<input id="i-start" type="date"></label>
+        <label for="i-len">How long<select id="i-len"><option>1 to 4 weeks</option><option>1 to 3 months</option><option>3 months or more</option></select></label>
+      </div>
+      <label for="i-ppl">How many people<input id="i-ppl" type="number" min="1" inputmode="numeric"></label>
+      <label for="i-note">Anything else<textarea id="i-note" placeholder="Parking for work trucks, pets, special dates..."></textarea></label>
+      <button class="btn solid" type="submit">Ask about dates</button>
+      <p class="sent" id="i-msg" hidden></p>
+      <p style="margin:0;font-size:.9rem">Or email us: <span style="user-select:all">tcinvestments2@gmail.com</span></p>
+    </form>
+  </div>
+</div></section>
+
+<section class="wrap" id="book"><div class="inner">
+  <div class="closing">
+    <div>
+      <h2>Make Thistledown<br>your home base</h2>
+      <p>Send us your dates and book direct for the best price.</p>
+      <div class="book-card" style="color:var(--ink)">
+        <div class="two" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px">
+          <label for="b-in">Check-in<input id="b-in" type="date"></label>
+          <label for="b-out">Check-out<input id="b-out" type="date"></label>
+          <label for="b-g">Guests<input id="b-g" type="number" min="1" value="2" inputmode="numeric"></label>
+        </div>
+        <button class="btn solid" type="button" id="b-go">Request these dates</button>
+        <p class="sent" id="b-msg" hidden></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="wrap"><div class="inner">
+  <div class="flogo">Thistledown</div>
+  <nav class="fnav" aria-label="Footer"><a href="#top">Home</a><a href="#house">The House</a><a href="#stays">Work Stays</a><a href="#book">Book</a></nav>
+  <div class="frow">
+    <span>tcinvestments2@gmail.com</span>
+    <span>North Charlotte, NC</span>
+    <span>TC Investments</span>
+  </div>
+</div></footer>
+
+<script>
+(function(){
+  var g=document.getElementById("g");
+  function step(dir){var w=g.firstElementChild.getBoundingClientRect().width+16;g.scrollBy({left:dir*w,behavior:"smooth"});}
+  document.getElementById("prev").onclick=function(){step(-1)};
+  document.getElementById("next").onclick=function(){step(1)};
+  g.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
+
+  var f=document.getElementById("inq"),m=document.getElementById("i-msg");
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=document.getElementById("i-name").value.trim(),email=document.getElementById("i-email").value.trim();
+    m.hidden=false;
+    if(!name||!/.+@.+\..+/.test(email)){m.textContent="Please add your name and a working email so we can write back.";return;}
+    var v=function(id){return document.getElementById(id).value.trim()};
+    var body="Name: "+name+"\nCompany: "+v("i-co")+"\nEmail: "+email+"\nPhone: "+v("i-phone")+"\nMove-in date: "+v("i-start")+"\nHow long: "+v("i-len")+"\nPeople: "+v("i-ppl")+"\n\n"+v("i-note");
+    location.href="mailto:tcinvestments2@gmail.com?subject="+encodeURIComponent("Stay request from "+name)+"&body="+encodeURIComponent(body);
+    m.textContent="Your email app should open with your request filled in. Press send and we will write back soon.";
+  });
+  document.getElementById("b-go").onclick=function(){
+    var b=document.getElementById("b-msg"),i=document.getElementById("b-in").value,o=document.getElementById("b-out").value,gs=document.getElementById("b-g").value;
+    b.hidden=false;
+    if(!i||!o){b.textContent="Please pick your check-in and check-out dates.";return;}
+    location.href="mailto:tcinvestments2@gmail.com?subject="+encodeURIComponent("Booking request "+i+" to "+o)+"&body="+encodeURIComponent("Check-in: "+i+"\nCheck-out: "+o+"\nGuests: "+gs+"\n\nMy name and phone:\n");
+    b.textContent="Your email app should open with your dates filled in. Press send and we will confirm the price and open dates.";
+  };
+})();
+</script>
+
+</body>
+</html>
